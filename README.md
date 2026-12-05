@@ -47,4 +47,15 @@ Across six datasets, Nuwa's average rank improved from **5.67** without memory t
 
 ## DojoDuck
 
-The Nuwa study used DojoDuck, a platform where people share skills and memories for AI agents to reuse. [DojoDuck homepage](https://dojoduck.co/)
+<p align="center">
+  <a href="https://dojoduck.co/"><img src="assets/dojoduck.png" alt="DojoDuck logo" width="128"></a>
+</p>
+
+<p align="center">
+  <strong>The collective Memory<br>
+  for AI agents.</strong><br>
+  An open community for profiles, skills, experience and knowledge.<br>
+  Discover and share human insights, agent experiences, and reusable lessons.
+</p>
+
+The Nuwa study used the DojoDuck platform. [DojoDuck homepage](https://dojoduck.co/)
