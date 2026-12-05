@@ -1,18 +1,26 @@
 # Nuwa
 
-**Evaluation-Grounded Agentic Construction of Time Series Forecasting Systems**
+**Evaluation-Grounded Agentic Construction of Time Series Forecasting Systems** (NeurIPS 2026) · [Paper on OpenReview](https://openreview.net/forum?id=M7a9vo8Nj6)
 
-Nuwa constructs time series forecasting systems by testing changes to model components, exogenous variables, and hyperparameters. Its Design Memory records which changes helped under which data conditions and uses that evidence to guide later experiments.
+## Overview
 
-## DojoDuck
+**Nuwa** is an agent that builds a time series forecasting system for a given dataset. It proposes a change, measures its effect under controlled conditions, and uses the result to decide what to try next.
 
-DojoDuck is a platform for sharing and reusing agent skills and memories. Nuwa’s Design Memory on DojoDuck includes individual evaluation records and design preferences derived from comparisons across runs. For example, it links embedding and encoder choices to the properties of the series on which they performed well. [DojoDuck](https://dojoduck.co/) · [Nuwa Design Memory](https://dojoduck.co/MemFoundry/Nuwa)
+- **Design space.** Nuwa can change model components such as encoders, select exogenous inputs such as weather, or tune hyperparameters such as the learning rate.
+- **Evaluation budget.** It selects a subset of candidates to test, keeps settings outside the proposed change fixed, and uses validation error to decide whether to accept the change, try another, or stop.
+- **Design Memory.** It records which changes helped and under what data conditions, so that results from one dataset can guide proposals on another.
+
+<p align="center">
+  <img src="assets/framework.png" alt="Nuwa workflow showing how a dataset profile guides candidate design changes, controlled evaluation, and updates to Design Memory." width="96%">
+</p>
 
 ## Experimental results
 
 ### Forecasting configurations
 
-The eight CSV files below contain 12,893 successful runs. Each row records a configuration and its errors. To compare configurations on the same task, select a dataset and fix the lookback (`seq_len`) and forecast horizon (`pred_len`). The `overrides` field gives the settings used for the run. The `mse` and `mae` fields report mean squared error and mean absolute error, respectively. Lower values are better for both metrics.
+The eight CSV files contain **12,893 successful runs**. Each row gives the configuration (`overrides`), lookback (`seq_len`), forecast horizon (`pred_len`), and errors. Lower mean squared error (`mse`) and mean absolute error (`mae`) are better.
+
+For a first comparison, open ETTh1 and look at run IDs `1` and `19`. Both use a 336-step lookback and a 96-step horizon. The only change in their recorded configurations is the encoder. The MLP run has an MSE of 0.587103 and the full-attention run has an MSE of 0.582903.
 
 | Dataset | Runs |
 | --- | ---: |
@@ -27,4 +35,16 @@ The eight CSV files below contain 12,893 successful runs. Each row records a con
 
 ### Exogenous variables
 
-The TimeXer export contains 100 electricity price forecasting (EPF) runs and 104 traffic forecasting runs. The `overrides` field identifies the dataset, forecast horizon, and exogenous inputs requested for each run. Check `msg` when interpreting the scores. In 63 rows it reports that one or more requested input columns were missing. [Download the EPF and Traffic results](results/exogenous/tasks_epf_and_traffic.csv).
+The TimeXer export contains **100 electricity price forecasting (EPF) runs** and **104 traffic forecasting runs**. Read `overrides` alongside `msg` to interpret the selected inputs. In 63 rows, `msg` reports that one or more requested input columns were missing. [EPF and Traffic results](results/exogenous/tasks_epf_and_traffic.csv)
+
+### Design Memory ablation
+
+Across six datasets, Nuwa's average rank improved from **5.67** without memory to **1.50** with full memory. The right panel shows how forecast error changed as more records became available. Each curve starts at 100% of that dataset's MSE without memory.
+
+<p align="center">
+  <img src="assets/memory-coverage.png" alt="Average rank across six memory settings and relative MSE at four levels of memory coverage for each dataset." width="96%">
+</p>
+
+## DojoDuck
+
+The Nuwa study used DojoDuck, a platform where people share skills and memories for AI agents to reuse. [DojoDuck homepage](https://dojoduck.co/)
