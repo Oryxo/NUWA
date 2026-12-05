@@ -1,6 +1,6 @@
 # Nuwa
 
-**Evaluation-Grounded Agentic Construction of Time Series Forecasting Systems** (NeurIPS 2026) · [Paper on OpenReview](https://openreview.net/forum?id=M7a9vo8Nj6)
+**Evaluation-Grounded Agentic Construction of Time Series Forecasting Systems** (NeurIPS 2026) · [Paper on OpenReview](https://openreview.net/forum?id=M7a9vo8Nj6) · [Poster](#poster)
 
 ## Overview
 
@@ -44,6 +44,10 @@ Across six datasets, Nuwa's average rank improved from **5.67** without memory t
 <p align="center">
   <img src="assets/memory-coverage.png" alt="Average rank across six memory settings and relative MSE at four levels of memory coverage for each dataset." width="96%">
 </p>
+
+## Poster
+
+[![Nuwa poster at NeurIPS 2026 in Sydney, showing the construction workflow, forecasting results, and Design Memory experiments.](assets/Nuwa_NeurIPS_2026_Sydney.png)](assets/Nuwa_NeurIPS_2026_Sydney.png?raw=true)
 
 ## DojoDuck
 
